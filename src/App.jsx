@@ -1,50 +1,43 @@
-// import React, { useState, useEffect } from "react";
-// import { BrowserRouter as Router } from "react-router-dom";
-// import Navbar from "./components/Navbar";
-// import Footer from "./components/Footer";
-// import Home from "./components/Home";
+import React, { useEffect, useState } from "react";
+import { BrowserRouter as Router } from "react-router-dom";
+import Navbar from "./components/Navbar";
+import Footer from "./components/Footer";
+import Home from "./components/Home";
 import "./index.css";
-// import ImageSlider from "../src/services/ImageSlider/ImageSlider.tsx"
-// import EmbeddedSlider from "../src/services/ImageSlider/miniSlider/EmbeddedSlider.jsx"
 
 function App() {
-
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [theme, setTheme] = useState(() => {
-    const savedTheme = localStorage.getItem("theme");
-    return savedTheme || "dark";
+    try {
+      return localStorage.getItem("theme") || "dark";
+    } catch {
+      return "dark";
+    }
   });
 
   useEffect(() => {
-    document.body.className = theme;
-    localStorage.setItem("theme", theme);
+    document.body.classList.toggle("light", theme === "light");
+    document.body.classList.toggle("dark", theme === "dark");
+    try {
+      localStorage.setItem("theme", theme);
+    } catch {
+      // The site remains usable when browser storage is unavailable.
+    }
   }, [theme]);
-
-  const toggleMenu = () => {
-    setIsMenuOpen(!isMenuOpen);
-  };
-
-  const closeMenu = () => {
-    setIsMenuOpen(false);
-  };
-
-  const toggleTheme = () => {
-    setTheme((prevTheme) => (prevTheme === "light" ? "dark" : "light"));
-  };
 
   return (
     <Router>
       <Navbar
         isMenuOpen={isMenuOpen}
-        toggleMenu={toggleMenu}
-        closeMenu={closeMenu}
-        toggleTheme={toggleTheme}
+        toggleMenu={() => setIsMenuOpen((open) => !open)}
+        closeMenu={() => setIsMenuOpen(false)}
+        toggleTheme={() => setTheme((current) => current === "light" ? "dark" : "light")}
         currentTheme={theme}
       />
       <main>
-         <Home />
-       </main>
-       <Footer />
+        <Home />
+      </main>
+      <Footer />
     </Router>
   );
 }
