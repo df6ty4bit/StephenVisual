@@ -1,75 +1,38 @@
 import React from "react";
 import "./About.css";
-
 import stephenPhoto from "../assets/teammembers/stephen.jpg";
 import editor1Photo from "../assets/teammembers/fortune.jpg";
 import editor2Photo from "../assets/teammembers/BRIGHTENS.png";
 
-const About = () => {
-  const team = [
-    {
-      name: "Stephen Godwin",
-      role: "Founder & Lead Photographer",
-      bio: "With over a decade of experience, Stephen is the visionary behind StephenVisual, bringing passion and creativity to every project. He specializes in capturing authentic moments and leading the creative direction.",
-      photo: stephenPhoto,
-    },
-    {
-      name: "Fortune Nnadi",
-      role: "Senior Photo Editor",
-      bio: "Fortune is a master of post-production, ensuring every photo is meticulously retouched and perfectly color-graded. His attention to detail is unparalleled.",
-      photo: editor1Photo,
-    },
-    {
-      name: "De brightens Studio",
-      role: "Master Mind",
-      bio: "De brightens Studio ran by Mr. godson Deekor is renowned for their innovative editing techniques and creative flair, transforming ordinary images into extraordinary works of art.",
-      photo: editor2Photo,
-    },
-  ];
+const team = [
+  { name: "Stephen Godwin", role: "Founder & Lead Photographer", bio: "The creative mind behind StephenVisual, bringing a thoughtful eye and a personal approach to every frame.", photo: stephenPhoto },
+  { name: "Fortune Nnadi", role: "Photo Editor", bio: "Part of the creative team, contributing care and precision to the finishing of every image.", photo: editor1Photo },
+  { name: "Brightens Studio", role: "Creative Collaborator", bio: "A valued creative connection contributing experience and a collaborative eye to visual storytelling.", photo: editor2Photo },
+];
 
-  return (
-    <section className="about-section">
-      <h2>About StephenVisual</h2>
-      <p
-        style={{
-          textAlign: "center",
-          maxWidth: "800px",
-          margin: "0 auto 2rem",
-        }}
-      >
-        StephenVisual is a leading photo editing and event coverage brand based
-        in Nigeria, dedicated to creating stunning visuals and preserving
-        precious memories. Founded by Stephen Okoro, our mission is to deliver
-        excellence in every frame.
-      </p>
-
-      <h3>Our Philosophy</h3>
-      <p
-        style={{
-          textAlign: "center",
-          maxWidth: "800px",
-          margin: "0 auto 2rem",
-        }}
-      >
-        We believe that every moment holds a unique story, and it's our
-        privilege to tell that story through compelling imagery. Our approach
-        combines artistic vision with technical precision, ensuring each client
-        receives a personalized and unforgettable visual experience.
-      </p>
-
-      <h3>Meet the Team</h3>
-      <div className="team-members">
-        {team.map((member, index) => (
-          <div className="team-member" key={index}>
-            <img src={member.photo} alt={member.name} />
-            <h3>{member.name}</h3>
-            <p className="role">{member.role}</p>
-            <p>{member.bio}</p>
-          </div>
-        ))}
-      </div>
-    </section>
-  );
-};
+const About = () => (
+  <section className="about-section">
+    <div className="about-intro">
+      <span className="eyebrow">THE PERSON BEHIND THE FRAME</span>
+      <h2>Made with an eye<br /><em>for what matters.</em></h2>
+      <p>StephenVisual is the photography and visual storytelling identity of Stephen Godwin. Built around a love for meaningful images, the work brings together people, places and moments with care, creativity and intention.</p>
+      <p>From celebrations and portraits to brand imagery, every assignment is approached as its own story — never just another picture.</p>
+    </div>
+    <div className="about-philosophy">
+      <span className="eyebrow">OUR PHILOSOPHY</span>
+      <h3>Honest moments.<br />Considered craft.</h3>
+      <p>We believe the strongest photographs feel genuine. The goal is to create imagery that looks beautiful today and still means something years from now.</p>
+    </div>
+    <div className="team-heading"><span className="eyebrow">THE CREATIVE CIRCLE</span><h3>People behind the work</h3></div>
+    <div className="team-members">
+      {team.map((member) => (
+        <article className="team-member" key={member.name}>
+          <img src={member.photo} alt={member.name} loading="lazy" />
+          <h3>{member.name}</h3><p className="role">{member.role}</p><p>{member.bio}</p>
+        </article>
+      ))}
+    </div>
+  </section>
+);
 
 export default About;
