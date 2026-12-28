@@ -19,130 +19,103 @@ const Portfolio = () => {
     }, {});
   });
 
-  const categories = [
-    "All",
-    ...new Set(portfolioItems.map((item) => item.category)),
-  ];
-
-  const filteredItems =
-    filter === "All"
-      ? portfolioItems
-      : portfolioItems.filter((item) => item.category === filter);
+  const categories = ["All", ...new Set(portfolioItems.map((item) => item.category))];
+  const filteredItems = filter === "All"
+    ? portfolioItems
+    : portfolioItems.filter((item) => item.category === filter);
 
   useEffect(() => {
     const intervalIds = {};
     filteredItems.forEach((item) => {
       if (item.images && item.images.length > 1) {
         intervalIds[`item-${item.id}`] = setInterval(() => {
-          setCurrentImageIndex((prevIndexes) => {
-            const nextIndex =
-              (prevIndexes[`item-${item.id}`] || 0) + 1 >= item.images.length
-                ? 0
-                : (prevIndexes[`item-${item.id}`] || 0) + 1;
-            return {
-              ...prevIndexes,
-              [`item-${item.id}`]: nextIndex,
-            };
-          });
+          setCurrentImageIndex((prevIndexes) => ({
+            ...prevIndexes,
+            [`item-${item.id}`]: ((prevIndexes[`item-${item.id}`] || 0) + 1) % item.images.length,
+          }));
         }, 9000);
       }
     });
-    return () => {
-      Object.values(intervalIds).forEach(clearInterval);
-    };
+    return () => Object.values(intervalIds).forEach(clearInterval);
   }, [filteredItems]);
 
   const getCurrentImage = (item) => {
-    if (item.images && item.images.length > 0) {
-      return item.images[currentImageIndex[`item-${item.id}`] || 0];
-    }
+    if (item.images?.length) return item.images[currentImageIndex[`item-${item.id}`] || 0];
     return item.image;
   };
 
   const handleImageLoad = (itemId) => {
-    const item = portfolioItems.find((i) => i.id === itemId);
-    if (item && item.image && (!item.images || item.images.length <= 1)) {
-      setLoadingStates((prevStates) => ({
-        ...prevStates,
-        [`item-${itemId}`]: false,
-      }));
+    const item = portfolioItems.find((entry) => entry.id === itemId);
+    if (item?.image && (!item.images || item.images.length <= 1)) {
+      setLoadingStates((previous) => ({ ...previous, [`item-${itemId}`]: false }));
     }
   };
 
   const handleImageError = (itemId) => {
-    const item = portfolioItems.find((i) => i.id === itemId);
-    if (item && item.image && (!item.images || item.images.length <= 1)) {
-      setLoadingStates((prevStates) => ({
-        ...prevStates,
-        [`item-${itemId}`]: "error",
-      }));
+    const item = portfolioItems.find((entry) => entry.id === itemId);
+    if (item?.image && (!item.images || item.images.length <= 1)) {
+      setLoadingStates((previous) => ({ ...previous, [`item-${itemId}`]: "error" }));
     }
     console.error(`Error loading image for item ${itemId}`);
   };
 
   return (
     <section className="portfolio-section">
-      <h2>Our Latest Work</h2>
-      <div className="filter-buttons">
-        {categories.map((cat) => (
+      <h2>Stories worth keeping.</h2>
+      <p className="portfolio-intro">A considered collection of celebrations, portraits and the details in between.</p>
+      <div className="filter-buttons" aria-label="Filter portfolio by category">
+        {categories.map((category) => (
           <button
-            key={cat}
-            onClick={() => setFilter(cat)}
-            className={filter === cat ? "active" : ""}
+            key={category}
+            type="button"
+            onClick={() => setFilter(category)}
+            className={filter === category ? "active" : ""}
+            aria-pressed={filter === category}
           >
-            {cat}
+            {category}
           </button>
         ))}
       </div>
       <div className="portfolio-grid">
         {filteredItems.map((item) => {
-          const isSingleImageItem =
-            item.image && (!item.images || item.images.length <= 1);
+          const isSingleImageItem = item.image && (!item.images || item.images.length <= 1);
           return (
-            <div key={item.id} className="portfolio-item">
-              <div
+            <article key={item.id} className="portfolio-item">
+              <button
+                type="button"
                 className="portfolio-image-container"
                 onClick={() => {
-                  if (isSingleImageItem && loadingStates[`item-${item.id}`])
-                    return;
+                  if (isSingleImageItem && loadingStates[`item-${item.id}`]) return;
                   setZoomedImage(getCurrentImage(item));
                 }}
+                aria-label={`View larger image: ${item.title}`}
               >
-                {isSingleImageItem &&
-                  loadingStates[`item-${item.id}`] === true && (
-                    <div className="loading-spinner">
-                      <FontAwesomeIcon icon={faSpinner} spin size="3x" />
-                    </div>
-                  )}
-                {isSingleImageItem &&
-                  loadingStates[`item-${item.id}`] === "error" && (
-                    <div className="loading-error">
-                      <span>Image failed to load.</span>
-                    </div>
-                  )}
+                {isSingleImageItem && loadingStates[`item-${item.id}`] === true && (
+                  <div className="loading-spinner"><FontAwesomeIcon icon={faSpinner} spin size="3x" /></div>
+                )}
+                {isSingleImageItem && loadingStates[`item-${item.id}`] === "error" && (
+                  <div className="loading-error"><span>Image failed to load.</span></div>
+                )}
                 <img
                   src={getCurrentImage(item)}
                   alt={item.title}
                   className="stock-image"
-                  style={{
-                    display:
-                      isSingleImageItem && loadingStates[`item-${item.id}`]
-                        ? "none"
-                        : "block",
-                  }}
+                  loading="lazy"
+                  style={{ display: isSingleImageItem && loadingStates[`item-${item.id}`] ? "none" : "block" }}
                   onLoad={() => handleImageLoad(item.id)}
                   onError={() => handleImageError(item.id)}
                 />
-              </div>
+              </button>
               <h3>{item.title}</h3>
               <p>{item.description}</p>
-            </div>
+            </article>
           );
         })}
       </div>
       {zoomedImage && (
-        <div className="modal" onClick={() => setZoomedImage(null)}>
-          <img src={zoomedImage} alt="Zoomed" className="modal-image" />
+        <div className="modal" role="dialog" aria-modal="true" aria-label="Expanded portfolio photograph" onClick={() => setZoomedImage(null)}>
+          <button type="button" className="modal-close" onClick={() => setZoomedImage(null)} aria-label="Close expanded photograph">×</button>
+          <img src={zoomedImage} alt="Expanded portfolio photograph" className="modal-image" />
         </div>
       )}
     </section>
