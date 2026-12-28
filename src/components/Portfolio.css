@@ -8,14 +8,15 @@
   border: 1px solid var(--line); border-radius: 1px;
   background: var(--filter-button-bg); color: var(--filter-button-text);
   font-size: .68rem; letter-spacing: .08em; text-transform: uppercase;
+  transition: background-color .35s ease, color .35s ease, border-color .35s ease, transform .35s ease;
 }
 .filter-buttons button.active { background: var(--filter-button-active-bg); color: var(--filter-button-active-text); border-color: var(--gold); }
-.filter-buttons button:hover { background: var(--filter-button-hover-bg); color: var(--heading-color); }
+.filter-buttons button:hover { background: var(--filter-button-hover-bg); color: var(--heading-color); transform: translateY(-2px); }
 .portfolio-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 18px; align-items: stretch; }
 .portfolio-item {
   min-width: 0; overflow: hidden; display: flex; flex-direction: column;
   text-align: left; background: var(--card-bg); border: 1px solid var(--line);
-  border-radius: 2px; box-shadow: none; transition: transform .35s ease,border-color .35s ease;
+  border-radius: 2px; box-shadow: none; transition: transform .45s cubic-bezier(.2,.7,.2,1),border-color .4s ease;
 }
 .portfolio-item:hover { transform: translateY(-5px); border-color: rgba(199,168,117,.6); }
 .portfolio-image-container {
@@ -23,15 +24,25 @@
   overflow: hidden; padding: 0; cursor: zoom-in; background: var(--portfolio-loading-bg);
   border: 0; border-radius: 0;
 }
-.portfolio-image-container img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: center; transition: transform .7s cubic-bezier(.2,.7,.2,1),opacity .3s ease; }
+.portfolio-image-container img {
+  position: absolute; inset: 0; display: block; width: 100%; height: 100%;
+  object-fit: cover; object-position: center; transition: transform .85s cubic-bezier(.2,.7,.2,1), opacity .5s ease;
+  animation: portfolio-image-enter .65s cubic-bezier(.2,.7,.2,1) both;
+}
+@keyframes portfolio-image-enter {
+  from { opacity: .35; transform: scale(1.025); filter: blur(2px); }
+  to { opacity: 1; transform: scale(1); filter: blur(0); }
+}
 .portfolio-item:hover .portfolio-image-container img { transform: scale(1.045); }
 .portfolio-item h3 { margin: 18px 18px 5px; color: var(--heading-color); font-family: 'Playfair Display',Georgia,serif; font-size: 1.25rem; font-weight: 500; }
 .portfolio-item p { margin: 0; padding: 0 18px 20px; color: var(--muted); font-size: .84rem; line-height: 1.65; }
-.loading-spinner,.loading-error { position: absolute; inset: 0; display: grid; place-items: center; color: var(--gold); }
-.modal { position: fixed; inset: 0; z-index: 1000; display: flex; align-items: center; justify-content: center; padding: 24px; background: var(--modal-overlay-bg); cursor: zoom-out; }
-.modal-image { max-width: min(94vw,1400px); max-height: 90vh; object-fit: contain; box-shadow: 0 20px 70px rgba(0,0,0,.4); }
-.modal-close { position: absolute; top: 22px; right: 26px; width: 44px; height: 44px; border: 1px solid rgba(238,233,223,.35); border-radius: 50%; background: transparent; color: #f5f0e7; font-size: 1.8rem; line-height: 1; }
-.modal-close:hover { border-color: var(--gold); color: var(--gold); }
+.loading-spinner,.loading-error { position: absolute; inset: 0; display: grid; place-items: center; color: var(--gold); z-index: 1; }
+.modal { position: fixed; inset: 0; z-index: 1000; display: flex; align-items: center; justify-content: center; padding: 24px; background: var(--modal-overlay-bg); cursor: zoom-out; animation: modal-fade-in .3s ease both; }
+@keyframes modal-fade-in { from { opacity: 0; } to { opacity: 1; } }
+.modal-image { max-width: min(94vw,1400px); max-height: 90vh; object-fit: contain; box-shadow: 0 20px 70px rgba(0,0,0,.4); animation: modal-image-enter .4s cubic-bezier(.2,.7,.2,1) both; }
+@keyframes modal-image-enter { from { opacity: 0; transform: scale(.97); } to { opacity: 1; transform: scale(1); } }
+.modal-close { position: absolute; top: 22px; right: 26px; width: 44px; height: 44px; border: 1px solid rgba(238,233,223,.35); border-radius: 50%; background: transparent; color: #f5f0e7; font-size: 1.8rem; line-height: 1; transition: color .3s ease, border-color .3s ease, transform .3s ease; }
+.modal-close:hover { border-color: var(--gold); color: var(--gold); transform: rotate(90deg); }
 @media (max-width: 900px) { .portfolio-grid { grid-template-columns: repeat(2,minmax(0,1fr)); } }
 @media (max-width: 560px) {
   .portfolio-grid { grid-template-columns: 1fr; gap: 14px; }
