@@ -97,6 +97,7 @@ const Portfolio = () => {
                   <div className="loading-error"><span>Image failed to load.</span></div>
                 )}
                 <img
+                  key={getCurrentImage(item)}
                   src={getCurrentImage(item)}
                   alt={item.title}
                   className="stock-image"
