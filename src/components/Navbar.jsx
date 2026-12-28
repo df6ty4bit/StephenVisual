@@ -1,10 +1,10 @@
 import React, { useState, useEffect } from "react";
 import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
-import { faBars, faTimes, faSun, faMoon } from "@fortawesome/free-solid-svg-icons";
+import { faBars, faTimes } from "@fortawesome/free-solid-svg-icons";
 import logoPlaceholder from "../assets/teammembers/stephen.jpg";
 import "./Navbar.css";
 
-const Navbar = ({ isMenuOpen, toggleMenu, closeMenu, toggleTheme, currentTheme }) => {
+const Navbar = ({ isMenuOpen, toggleMenu, closeMenu }) => {
   const [scrolled, setScrolled] = useState(false);
 
   useEffect(() => {
@@ -36,9 +36,6 @@ const Navbar = ({ isMenuOpen, toggleMenu, closeMenu, toggleTheme, currentTheme }
         </a>
       </div>
       <div className="navbar-controls">
-        <button className="theme-toggle-button" onClick={toggleTheme} aria-label={`Switch to ${currentTheme === "light" ? "dark" : "light"} theme`} type="button">
-          <FontAwesomeIcon icon={currentTheme === "light" ? faMoon : faSun} />
-        </button>
         <button className="menu-icon" onClick={toggleMenu} aria-expanded={isMenuOpen} aria-controls="primary-navigation" aria-label={isMenuOpen ? "Close navigation menu" : "Open navigation menu"} type="button">
           <FontAwesomeIcon icon={isMenuOpen ? faTimes : faBars} />
         </button>
