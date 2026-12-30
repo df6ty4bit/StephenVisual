@@ -1,182 +1,52 @@
-.stock-image {
-    object-position: top;
-    object-fit: cover;
-}
-
-.portfolio-section {
-    text-align: center;
-}
-
-.portfolio-image-container img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-    transition: opacity 3.5s ease-in-out;
-
-}
-
-.portfolio-section h2 {
-    font-size: 2.5rem;
-    margin-bottom: 2rem;
-    color: var(--heading-color);
-}
-
-.filter-buttons {
-    margin-bottom: 2rem;
-    display: flex;
-    justify-content: center;
-    flex-wrap: wrap;
-    gap: 0.8rem;
-}
-
+.portfolio-section { text-align: center; background: transparent; border: 0; padding: 0; box-shadow: none; }
+.portfolio-section h2 { margin: 16px 0 12px; font-size: clamp(2.5rem,5vw,4.3rem); }
+.portfolio-section::before { content: "SELECTED STORIES"; color: var(--gold); font-size: .68rem; font-weight: 700; letter-spacing: .22em; }
+.portfolio-intro { max-width: 620px; margin: 0 auto; color: var(--muted); font-size: .94rem; }
+.filter-buttons { display: flex; justify-content: center; flex-wrap: wrap; gap: 9px; margin: 28px 0 34px; }
 .filter-buttons button {
-    background-color: var(--filter-button-bg);
-    color: var(--filter-button-text);
-    border: 1px solid var(--card-border);
-    flex-grow: 1;
-    max-width: 150px;
+  flex: 0 0 auto; max-width: none; padding: 10px 16px;
+  border: 1px solid var(--line); border-radius: 1px;
+  background: var(--filter-button-bg); color: var(--filter-button-text);
+  font-size: .68rem; letter-spacing: .08em; text-transform: uppercase;
+  transition: background-color .35s ease, color .35s ease, border-color .35s ease, transform .35s ease;
 }
-
-.filter-buttons button.active {
-    background-color: var(--filter-button-active-bg);
-    color: var(--filter-button-active-text);
-    border-color: var(--filter-button-active-bg);
-}
-
-.filter-buttons button:hover {
-    background-color: var(--filter-button-hover-bg);
-    color: var(--heading-color);
-}
-
-.filter-buttons button.active:hover {
-    background-color: var(--primary-hover-color);
-    color: var(--filter-button-active-text);
-}
-
-.portfolio-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-    gap: 1.5rem;
-}
-
+.filter-buttons button.active { background: var(--filter-button-active-bg); color: var(--filter-button-active-text); border-color: var(--gold); }
+.filter-buttons button:hover { background: var(--filter-button-hover-bg); color: var(--heading-color); transform: translateY(-2px); }
+.portfolio-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 18px; align-items: stretch; }
 .portfolio-item {
-    background-color: var(--card-bg);
-    border-radius: 8px;
-    border: var(--card-border);
-    box-shadow: var(--card-shadow);
-    backdrop-filter: var(--backdrop-filter-value);
-    -webkit-backdrop-filter: var(--backdrop-filter-value);
-    transition: transform 0.2s ease-in-out, background-color 0.3s ease-in-out, box-shadow 0.3s ease-in-out, border 0.3s ease-in-out;
-    display: flex;
-    flex-direction: column;
+  min-width: 0; overflow: hidden; display: flex; flex-direction: column;
+  text-align: left; background: var(--card-bg); border: 1px solid var(--line);
+  border-radius: 2px; box-shadow: none; transition: transform .45s cubic-bezier(.2,.7,.2,1),border-color .4s ease;
 }
-
-.portfolio-item:hover {
-    transform: translateY(-5px);
-}
-
+.portfolio-item:hover { transform: translateY(-5px); border-color: rgba(199,168,117,.6); }
 .portfolio-image-container {
-    border-radius: 27px;
-    cursor: pointer;
-    width: 100%;
-    height: 70%;
-    overflow: hidden;
-    position: relative;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    background-color: var(--portfolio-loading-bg);
-    color: var(--portfolio-loading-text);
-    min-height: 250px;
+  position: relative; display: block; width: 100%; height: auto; min-height: 0; aspect-ratio: 4/5;
+  overflow: hidden; padding: 0; cursor: zoom-in; background: var(--portfolio-loading-bg);
+  border: 0; border-radius: 0;
 }
-
 .portfolio-image-container img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-    transition: opacity 0.3s ease-in-out;
+  position: absolute; inset: 0; display: block; width: 100%; height: 100%;
+  object-fit: cover; object-position: center; transition: transform .85s cubic-bezier(.2,.7,.2,1), opacity .5s ease;
+  animation: portfolio-image-enter .65s cubic-bezier(.2,.7,.2,1) both;
 }
-
-.portfolio-item h3 {
-    font-size: 1.2rem;
-    margin: 1rem 0.75rem 0.5rem;
-    color: var(--heading-color);
+@keyframes portfolio-image-enter {
+  from { opacity: .35; transform: scale(1.025); filter: blur(2px); }
+  to { opacity: 1; transform: scale(1); filter: blur(0); }
 }
-
-.portfolio-item p {
-    font-size: 0.9rem;
-    color: var(--text-color);
-    padding: 0 0.75rem 1rem;
-    flex-grow: 1;
-}
-
-.modal {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background-color: var(--modal-overlay-bg);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    z-index: 1000;
-    cursor: zoom-out;
-}
-
-.modal-image {
-    max-width: 90%;
-    max-height: 90%;
-    object-fit: contain;
-}
-
-.loading-spinner {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    font-size: 2rem;
-    color: var(--portfolio-spinner-color);
-    z-index: 1;
-}
-
-.loading-error {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, -50%);
-    text-align: center;
-    color: var(--portfolio-error-text);
-    font-size: 0.9rem;
-    padding: 10px;
-    background-color: var(--card-bg);
-    border-radius: 5px;
-    z-index: 1;
-}
-
-@media (max-width: 768px) {
-    .portfolio-section h2 {
-        font-size: 2rem;
-    }
-
-    .portfolio-grid {
-        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-        gap: 1rem;
-    }
-}
-
-@media (max-width: 480px) {
-    .portfolio-section h2 {
-        font-size: 1.8rem;
-    }
-
-    .portfolio-grid {
-        grid-template-columns: 1fr;
-    }
-
-    .filter-buttons button {
-        max-width: 100%;
-    }
+.portfolio-item:hover .portfolio-image-container img { transform: scale(1.045); }
+.portfolio-item h3 { margin: 18px 18px 5px; color: var(--heading-color); font-family: 'Playfair Display',Georgia,serif; font-size: 1.25rem; font-weight: 500; }
+.portfolio-item p { margin: 0; padding: 0 18px 20px; color: var(--muted); font-size: .84rem; line-height: 1.65; }
+.loading-spinner,.loading-error { position: absolute; inset: 0; display: grid; place-items: center; color: var(--gold); z-index: 1; }
+.modal { position: fixed; inset: 0; z-index: 1000; display: flex; align-items: center; justify-content: center; padding: 24px; background: var(--modal-overlay-bg); cursor: zoom-out; animation: modal-fade-in .3s ease both; }
+@keyframes modal-fade-in { from { opacity: 0; } to { opacity: 1; } }
+.modal-image { max-width: min(94vw,1400px); max-height: 90vh; object-fit: contain; box-shadow: 0 20px 70px rgba(0,0,0,.4); animation: modal-image-enter .4s cubic-bezier(.2,.7,.2,1) both; }
+@keyframes modal-image-enter { from { opacity: 0; transform: scale(.97); } to { opacity: 1; transform: scale(1); } }
+.modal-close { position: absolute; top: 22px; right: 26px; width: 44px; height: 44px; border: 1px solid rgba(238,233,223,.35); border-radius: 50%; background: transparent; color: #f5f0e7; font-size: 1.8rem; line-height: 1; transition: color .3s ease, border-color .3s ease, transform .3s ease; }
+.modal-close:hover { border-color: var(--gold); color: var(--gold); transform: rotate(90deg); }
+@media (max-width: 900px) { .portfolio-grid { grid-template-columns: repeat(2,minmax(0,1fr)); } }
+@media (max-width: 560px) {
+  .portfolio-grid { grid-template-columns: 1fr; gap: 14px; }
+  .portfolio-image-container { aspect-ratio: 5/4; }
+  .filter-buttons { justify-content: flex-start; }
+  .filter-buttons button { padding: 9px 12px; font-size: .62rem; }
 }
